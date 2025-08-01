@@ -1,103 +1,142 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/layout/container";
+import { Button } from "@/components/ui/button";
+import { HeroSection } from "@/components/sections/hero-section";
+import { StatsSection } from "@/components/sections/stats-section";
+import { ServiceCard } from "@/components/sections/service-card";
+import { CaseCard } from "@/components/sections/case-card";
+import { ArticleCard } from "@/components/sections/article-card";
+import { services } from "@/data/services";
+import { getFeaturedCases } from "@/data/cases";
+import { getFeaturedArticles } from "@/data/news";
+import { ArrowRight } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div>
+      {/* Hero Section */}
+      <HeroSection
+        title="AI搜索 优化专家"
+        subtitle="利用人工智能技术，为您的企业提供智能化的搜索引擎优化解决方案，提升品牌在线影响力，实现业务增长"
+        ctaButtons={[
+          {
+            text: "免费咨询",
+            href: "/contact",
+            variant: "primary"
+          },
+          {
+            text: "了解更多",
+            href: "/services",
+            variant: "outline"
+          }
+        ]}
+      />
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
-        </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      {/* Stats Section */}
+      <StatsSection />
+
+      {/* Featured Cases Section */}
+      <section className="section-padding bg-gray-50">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              成功案例
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              看看我们如何帮助不同行业的企业实现SEO目标，通过AI技术获得显著的业务增长
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+            {getFeaturedCases().slice(0, 2).map((caseStudy) => (
+              <CaseCard
+                key={caseStudy.id}
+                caseStudy={caseStudy}
+                featured={true}
+              />
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link href="/cases">
+              <Button size="lg">
+                查看所有案例
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Services Preview */}
+      <section className="section-padding">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              我们的核心服务
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              基于人工智能技术的专业SEO服务，为您的企业提供全面的搜索优化解决方案
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {services.map((service, index) => (
+              <ServiceCard
+                key={service.id}
+                title={service.name}
+                description={service.description}
+                icon={service.icon}
+                features={service.features.slice(0, 4)} // 只显示前4个特性
+                link={`/services/${service.slug}`}
+                highlighted={index === 0}
+              />
+            ))}
+          </div>
+
+          <div className="text-center mt-12">
+            <Link href="/services">
+              <Button size="lg">
+                查看所有服务
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Latest News Section */}
+      <section className="section-padding">
+        <Container>
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">
+              最新资讯
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              获取最新的AI搜索优化技术动态、行业洞察和公司新闻
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            {getFeaturedArticles(3).map((article) => (
+              <ArticleCard
+                key={article.id}
+                article={article}
+                featured={false}
+              />
+            ))}
+          </div>
+
+          <div className="text-center">
+            <Link href="/news">
+              <Button size="lg">
+                查看所有文章
+                <ArrowRight className="ml-2 w-5 h-5" />
+              </Button>
+            </Link>
+          </div>
+        </Container>
+      </section>
     </div>
   );
 }
